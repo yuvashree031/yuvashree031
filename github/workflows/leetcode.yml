@@ -1,0 +1,76 @@
+name: Update LeetCode card
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate card
+        run: |
+          cat > leetcode_card.py << 'PYEOF'
+          import json, urllib.request, os
+          USER = "yuvashree31"
+          FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
+
+          def render(total_text, bars=None, rank=None):
+              W, H = 900, 210
+              s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
+                   '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+                   '<stop offset="0" stop-color="#EFE6FB"/><stop offset="0.5" stop-color="#FCE8EF"/><stop offset="1" stop-color="#E4F6EE"/></linearGradient>'
+                   f'<clipPath id="c"><rect width="{W}" height="{H}" rx="26"/></clipPath></defs>',
+                   f'<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="url(#g)"/>',
+                   '<circle cx="90" cy="30" r="90" fill="#D9C8F5" opacity="0.45"/>',
+                   f'<circle cx="{W-60}" cy="{H}" r="110" fill="#BFE8D4" opacity="0.45"/></g>',
+                   '<text x="56" y="62" font-size="12" letter-spacing="4" fill="#8A80A5">LEETCODE</text>',
+                   f'<text x="52" y="140" font-size="76" font-weight="300" fill="#3F355E">{total_text}</text>',
+                   '<text x="56" y="170" font-size="14" letter-spacing="1" fill="#6E6489">problems solved</text>']
+              if rank:
+                  s.append(f'<text x="56" y="190" font-size="12" fill="#8A80A5">global rank {rank:,}</text>')
+              s.append('<rect x="300" y="44" width="1.5" height="122" fill="#FFFFFF" opacity="0.8"/>')
+              if bars:
+                  tot = max(sum(v for _, v, _ in bars), 1)
+                  for i, (name, val, col) in enumerate(bars):
+                      y = 60 + i * 44
+                      w = max(8, int(440 * val / tot))
+                      s.append(f'<text x="340" y="{y+14}" font-size="13" letter-spacing="1" fill="#6E6489">{name}</text>')
+                      s.append(f'<rect x="420" y="{y}" width="380" height="18" rx="9" fill="#FFFFFF" opacity="0.7"/>')
+                      s.append(f'<rect x="420" y="{y}" width="{min(w,380)}" height="18" rx="9" fill="{col}"/>')
+                      s.append(f'<text x="830" y="{y+14}" font-size="14" fill="#3F355E">{val}</text>')
+              else:
+                  s.append('<text x="340" y="112" font-size="15" fill="#6E6489">synced automatically once the workflow runs</text>')
+              s.append('</svg>')
+              return "".join(s)
+
+          def main():
+              q = {"query": "query u($u:String!){matchedUser(username:$u){profile{ranking} submitStatsGlobal{acSubmissionNum{difficulty count}}}}",
+                   "variables": {"u": USER}}
+              req = urllib.request.Request("https://leetcode.com/graphql", data=json.dumps(q).encode(),
+                  headers={"Content-Type": "application/json", "Referer": "https://leetcode.com", "User-Agent": "Mozilla/5.0"})
+              d = json.load(urllib.request.urlopen(req, timeout=30))["data"]["matchedUser"]
+              c = {x["difficulty"]: x["count"] for x in d["submitStatsGlobal"]["acSubmissionNum"]}
+              bars = [("EASY", c.get("Easy", 0), "#B9E6CF"), ("MEDIUM", c.get("Medium", 0), "#FFD9B8"), ("HARD", c.get("Hard", 0), "#F6B6C9")]
+              svg = render(str(c.get("All", 0)), bars, d["profile"].get("ranking"))
+              os.makedirs("assets", exist_ok=True)
+              open("assets/leetcode.svg", "w").write(svg)
+
+          if __name__ == "__main__":
+              main()
+          PYEOF
+          python3 leetcode_card.py
+          rm leetcode_card.py
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/leetcode.svg
+          git diff --cached --quiet || (git commit -m "update leetcode card" && git push)
