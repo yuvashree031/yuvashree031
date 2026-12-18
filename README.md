@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/banner.svg" width="100%" alt="Yuvashree R" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/banner.svg" width="100%" alt="Yuvashree R" />
 
 <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=300&size=15&duration=3200&pause=1000&color=8B7FB8&center=true&vCenter=true&width=640&height=36&lines=Integrated+M.Tech+in+Software+Engineering+%40+VIT;Java+%C2%B7+Python+%C2%B7+Spring+Boot+%C2%B7+React;RAG+%C2%B7+LangGraph+%C2%B7+Agentic+Systems;AWS+Certified+Cloud+Practitioner" alt="Intro" />
 
@@ -15,7 +15,7 @@
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/divider.svg" width="100%" alt="" />
 
 ### about
 
@@ -32,15 +32,15 @@ Final-year software engineering student who enjoys turning ideas into products t
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/divider.svg" width="100%" alt="" />
 
 ### skills
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/skills.svg" width="100%" alt="Skills" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/skills.svg" width="100%" alt="Skills" />
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/divider.svg" width="100%" alt="" />
 
 ### projects
 
@@ -66,12 +66,12 @@ Final-year software engineering student who enjoys turning ideas into products t
 
 <br/>
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/divider.svg" width="100%" alt="" />
 
 ### problem solving
 
 <a href="https://leetcode.com/u/yuvashree31/">
-  <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/leetcode.svg" width="100%" alt="LeetCode stats" />
+  <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/leetcode.svg" width="100%" alt="LeetCode stats" />
 </a>
 
 <br/>
