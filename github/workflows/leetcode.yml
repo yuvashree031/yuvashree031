@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 18 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/leetcode.yml"
 
 permissions:
   contents: write
@@ -17,50 +20,140 @@ jobs:
       - name: Generate card
         run: |
           cat > leetcode_card.py << 'PYEOF'
-          import json, urllib.request, os
-          USER = "yuvashree31"
-          FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
+          import json, math, os, sys, urllib.request
+          from datetime import datetime, timedelta, timezone
 
-          def render(total_text, bars=None, rank=None):
-              W, H = 900, 210
-              s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{FONT}">',
-                   '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-                   '<stop offset="0" stop-color="#EFE6FB"/><stop offset="0.5" stop-color="#FCE8EF"/><stop offset="1" stop-color="#E4F6EE"/></linearGradient>'
-                   f'<clipPath id="c"><rect width="{W}" height="{H}" rx="26"/></clipPath></defs>',
-                   f'<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="url(#g)"/>',
-                   '<circle cx="90" cy="30" r="90" fill="#D9C8F5" opacity="0.45"/>',
-                   f'<circle cx="{W-60}" cy="{H}" r="110" fill="#BFE8D4" opacity="0.45"/></g>',
-                   '<text x="56" y="62" font-size="12" letter-spacing="4" fill="#8A80A5">LEETCODE</text>',
-                   f'<text x="52" y="140" font-size="76" font-weight="300" fill="#3F355E">{total_text}</text>',
-                   '<text x="56" y="170" font-size="14" letter-spacing="1" fill="#6E6489">problems solved</text>']
-              if rank:
-                  s.append(f'<text x="56" y="190" font-size="12" fill="#8A80A5">global rank {rank:,}</text>')
-              s.append('<rect x="300" y="44" width="1.5" height="122" fill="#FFFFFF" opacity="0.8"/>')
-              if bars:
-                  tot = max(sum(v for _, v, _ in bars), 1)
-                  for i, (name, val, col) in enumerate(bars):
-                      y = 60 + i * 44
-                      w = max(8, int(440 * val / tot))
-                      s.append(f'<text x="340" y="{y+14}" font-size="13" letter-spacing="1" fill="#6E6489">{name}</text>')
-                      s.append(f'<rect x="420" y="{y}" width="380" height="18" rx="9" fill="#FFFFFF" opacity="0.7"/>')
-                      s.append(f'<rect x="420" y="{y}" width="{min(w,380)}" height="18" rx="9" fill="{col}"/>')
-                      s.append(f'<text x="830" y="{y+14}" font-size="14" fill="#3F355E">{val}</text>')
+          USER = "yuvashree31"
+          SANS = "'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
+          MONO = "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+          HEAT = ["#1B2350", "#17505E", "#1F8A8A", "#3CC8B8", "#7DF3DE"]
+
+
+          def level(n):
+              return 0 if n <= 0 else 1 if n <= 2 else 2 if n <= 5 else 3 if n <= 9 else 4
+
+
+          def render(total_text, counts=None, rank=None, streak=None, active=None, calendar=None, today=None):
+              W, H = 900, 366
+              cx, cy, r, sw = 120, 112, 64, 16
+              C = 2 * math.pi * r
+              cols = {"easy": "#5EEAD4", "medium": "#FBBF24", "hard": "#F472B6"}
+              s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="{SANS}">',
+                   '<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1430"/><stop offset="1" stop-color="#171244"/></linearGradient>'
+                   '<radialGradient id="gl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#A78BFA" stop-opacity="0.35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>'
+                   f'<clipPath id="c"><rect width="{W}" height="{H}" rx="22"/></clipPath></defs>',
+                   f'<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="url(#bg)"/><circle cx="{W-40}" cy="10" r="190" fill="url(#gl)"/></g>',
+                   f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="22" fill="none" stroke="#27306A"/>',
+                   f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#1E2650" stroke-width="{sw}"/>']
+              if counts:
+                  T = max(sum(counts.values()), 1)
+                  start = 0.0
+                  for k in ("easy", "medium", "hard"):
+                      v = counts[k]
+                      if v <= 0:
+                          continue
+                      L = C * v / T
+                      seg = max(L - 3, 1)
+                      s.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{cols[k]}" stroke-width="{sw}" '
+                               f'stroke-dasharray="{seg:.2f} {C-seg:.2f}" stroke-dashoffset="{-start:.2f}" transform="rotate(-90 {cx} {cy})"/>')
+                      start += L
+              s.append(f'<text x="{cx}" y="{cy+9}" text-anchor="middle" font-size="32" font-weight="700" fill="#FFFFFF">{total_text}</text>')
+              s.append(f'<text x="{cx}" y="{cy+30}" text-anchor="middle" font-size="11" letter-spacing="2" font-family="{MONO}" fill="#8791C2">SOLVED</text>')
+              s.append(f'<text x="250" y="48" font-size="12" letter-spacing="1" font-family="{MONO}" fill="#5EEAD4">leetcode / {USER}</text>')
+              if counts:
+                  T = max(sum(counts.values()), 1)
+                  for i, k in enumerate(("easy", "medium", "hard")):
+                      y = 78 + i * 38
+                      v = counts[k]
+                      w = max(6, int(290 * v / T)) if v else 0
+                      s.append(f'<circle cx="258" cy="{y+7}" r="5" fill="{cols[k]}"/>')
+                      s.append(f'<text x="274" y="{y+12}" font-size="13" font-family="{MONO}" fill="#A9B1D6">{k}</text>')
+                      s.append(f'<rect x="350" y="{y}" width="290" height="14" rx="7" fill="#1E2650"/>')
+                      if w:
+                          s.append(f'<rect x="350" y="{y}" width="{w}" height="14" rx="7" fill="{cols[k]}"/>')
+                      s.append(f'<text x="655" y="{y+12}" font-size="15" font-weight="700" fill="#FFFFFF">{v}</text>')
               else:
-                  s.append('<text x="340" y="112" font-size="15" fill="#6E6489">synced automatically once the workflow runs</text>')
+                  s.append(f'<text x="250" y="116" font-size="14" font-family="{MONO}" fill="#8791C2">breakdown syncs daily via github actions</text>')
+              stats = [("GLOBAL RANK", f"{rank:,}" if rank else "-"),
+                       ("DAY STREAK", f"{streak}" if streak is not None else "-"),
+                       ("ACTIVE DAYS", f"{active}" if active is not None else "-")]
+              for i, (lab, val) in enumerate(stats):
+                  y = 56 + i * 52
+                  s.append(f'<text x="730" y="{y}" font-size="10" letter-spacing="2" font-family="{MONO}" fill="#8791C2">{lab}</text>')
+                  s.append(f'<text x="730" y="{y+26}" font-size="24" font-weight="700" fill="#FFFFFF">{val}</text>')
+              s.append('<rect x="40" y="206" width="820" height="1" fill="#27306A"/>')
+              s.append(f'<text x="40" y="228" font-size="10" letter-spacing="2" font-family="{MONO}" fill="#8791C2">SUBMISSIONS  /  LAST 12 MONTHS</text>')
+              # heatmap: 52 weeks, Sunday-first columns, last column ends today
+              t = (today or datetime.now(timezone.utc)).date()
+              dow = (t.weekday() + 1) % 7
+              ncells = 51 * 7 + dow + 1
+              start_day = t - timedelta(days=ncells - 1)
+              perday = {}
+              for k, v in (calendar or {}).items():
+                  d = datetime.fromtimestamp(int(k), timezone.utc).date()
+                  perday[d] = perday.get(d, 0) + int(v)
+              gx, gy, pitch, cell = 40, 242, 15.7, 12.4
+              for i in range(ncells):
+                  d = start_day + timedelta(days=i)
+                  lv = level(perday.get(d, 0)) if calendar is not None else 0
+                  op = "1" if calendar is not None else "0.7"
+                  s.append(f'<rect x="{gx+(i//7)*pitch:.1f}" y="{gy+(i%7)*pitch:.1f}" width="{cell}" height="{cell}" rx="3" fill="{HEAT[lv]}" fill-opacity="{op}"/>')
+              s.append(f'<text x="748" y="228" text-anchor="end" font-size="10" font-family="{MONO}" fill="#8791C2">less</text>')
+              for j in range(5):
+                  s.append(f'<rect x="{756+j*14}" y="219" width="10" height="10" rx="2.5" fill="{HEAT[j]}"/>')
+              s.append(f'<text x="832" y="228" font-size="10" font-family="{MONO}" fill="#8791C2">more</text>')
               s.append('</svg>')
               return "".join(s)
 
-          def main():
-              q = {"query": "query u($u:String!){matchedUser(username:$u){profile{ranking} submitStatsGlobal{acSubmissionNum{difficulty count}}}}",
-                   "variables": {"u": USER}}
-              req = urllib.request.Request("https://leetcode.com/graphql", data=json.dumps(q).encode(),
-                  headers={"Content-Type": "application/json", "Referer": "https://leetcode.com", "User-Agent": "Mozilla/5.0"})
-              d = json.load(urllib.request.urlopen(req, timeout=30))["data"]["matchedUser"]
+
+          def _post(query):
+              req = urllib.request.Request(
+                  "https://leetcode.com/graphql",
+                  data=json.dumps({"query": query, "variables": {"u": USER}}).encode(),
+                  headers={"Content-Type": "application/json", "Referer": f"https://leetcode.com/u/{USER}/",
+                           "Origin": "https://leetcode.com",
+                           "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+              return json.load(urllib.request.urlopen(req, timeout=30))
+
+
+          def fetch_graphql():
+              q = ("query u($u:String!){matchedUser(username:$u){profile{ranking} "
+                   "submitStatsGlobal{acSubmissionNum{difficulty count}} "
+                   "userCalendar{streak totalActiveDays submissionCalendar}}}")
+              d = _post(q)["data"]["matchedUser"]
               c = {x["difficulty"]: x["count"] for x in d["submitStatsGlobal"]["acSubmissionNum"]}
-              bars = [("EASY", c.get("Easy", 0), "#B9E6CF"), ("MEDIUM", c.get("Medium", 0), "#FFD9B8"), ("HARD", c.get("Hard", 0), "#F6B6C9")]
-              svg = render(str(c.get("All", 0)), bars, d["profile"].get("ranking"))
+              cal = d["userCalendar"]
+              return dict(total=c.get("All", 0), easy=c.get("Easy", 0), medium=c.get("Medium", 0), hard=c.get("Hard", 0),
+                          rank=d["profile"].get("ranking"), streak=cal.get("streak"), active=cal.get("totalActiveDays"),
+                          calendar=json.loads(cal.get("submissionCalendar") or "{}"))
+
+
+          def fetch_fallback():
+              req = urllib.request.Request(f"https://leetcode-stats-api.herokuapp.com/{USER}", headers={"User-Agent": "Mozilla/5.0"})
+              d = json.load(urllib.request.urlopen(req, timeout=30))
+              if d.get("status") != "success":
+                  raise RuntimeError("fallback api: " + str(d.get("message")))
+              cal = d.get("submissionCalendar") or {}
+              return dict(total=d["totalSolved"], easy=d["easySolved"], medium=d["mediumSolved"], hard=d["hardSolved"],
+                          rank=d.get("ranking"), streak=None, active=len(cal), calendar=cal)
+
+
+          def main():
+              data = None
+              for fn in (fetch_graphql, fetch_fallback):
+                  try:
+                      data = fn()
+                      print("fetched with", fn.__name__)
+                      break
+                  except Exception as e:
+                      print(fn.__name__, "failed:", repr(e), file=sys.stderr)
+              if not data:
+                  sys.exit("could not fetch leetcode stats")
+              counts = {"easy": data["easy"], "medium": data["medium"], "hard": data["hard"]}
+              svg = render(str(data["total"]), counts, data["rank"], data["streak"], data["active"], data["calendar"])
               os.makedirs("assets", exist_ok=True)
               open("assets/leetcode.svg", "w").write(svg)
+
 
           if __name__ == "__main__":
               main()
