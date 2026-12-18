@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/hero.svg" width="100%" alt="Yuvashree R - Software Engineering student at VIT" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/hero.svg?v=2" width="100%" alt="Yuvashree R - Software Engineering student at VIT" />
 
 <div align="center">
 
@@ -18,19 +18,19 @@ I'm Yuvashree, a final-year Integrated M.Tech Software Engineering student at VI
 
 ### education and experience
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/journey.svg" width="100%" alt="Education, experience, patent and certifications" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/journey.svg?v=2" width="100%" alt="Education, experience, patent and certifications" />
 
 <br/>
 
 ### skills
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/skills.svg" width="100%" alt="Skills" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/skills.svg?v=2" width="100%" alt="Skills" />
 
 <br/>
 
 ### featured projects
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/projects.svg" width="100%" alt="Featured projects: RepoMind AI, Greenlease, Thynk AI" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/projects.svg?v=2" width="100%" alt="Featured projects: RepoMind AI, Greenlease, Thynk AI" />
 
 <table align="center">
   <tr>
@@ -52,7 +52,7 @@ I'm Yuvashree, a final-year Integrated M.Tech Software Engineering student at VI
 ### problem solving
 
 <a href="https://leetcode.com/u/yuvashree31/">
-  <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/leetcode.svg" width="100%" alt="LeetCode stats" />
+  <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/leetcode.svg?v=2" width="100%" alt="LeetCode stats" />
 </a>
 
 <br/>
