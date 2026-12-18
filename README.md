@@ -2,89 +2,82 @@
 
 <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/banner.svg" width="100%" alt="Yuvashree R" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=11&duration=2800&pause=900&color=E52521&center=true&vCenter=true&width=700&height=40&lines=PRESS+START;SOFTWARE+ENGINEER+%40+VIT;JAVA+%7C+PYTHON+%7C+SPRING+BOOT+%7C+REACT;RAG+%7C+LANGGRAPH+%7C+AWS" alt="Press start" />
+<img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=300&size=15&duration=3200&pause=1000&color=8B7FB8&center=true&vCenter=true&width=640&height=36&lines=Integrated+M.Tech+in+Software+Engineering+%40+VIT;Java+%C2%B7+Python+%C2%B7+Spring+Boot+%C2%B7+React;RAG+%C2%B7+LangGraph+%C2%B7+Agentic+Systems;AWS+Certified+Cloud+Practitioner" alt="Intro" />
 
-<br/>
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-E52521?style=for-the-badge&labelColor=1B1B3A)](https://yuvashree-r-portfolio.netlify.app/)
-[![LinkedIn](https://img.shields.io/badge/LINKEDIN-049CD8?style=for-the-badge&labelColor=1B1B3A)](https://www.linkedin.com/in/yuvashree-r31)
-[![LeetCode](https://img.shields.io/badge/LEETCODE-FBD000?style=for-the-badge&labelColor=1B1B3A)](https://leetcode.com/u/yuvashree31/)
-[![Email](https://img.shields.io/badge/EMAIL-43B047?style=for-the-badge&labelColor=1B1B3A)](mailto:yuvashree.ra05@gmail.com)
-
-<br/>
-
-| PLAYER | WORLD | TIME | COINS |
-|:---:|:---:|:---:|:---:|
-| **YUVASHREE** | **VIT 1-1** | **2027** | **LEETCODE 120+** |
+<sub>
+<a href="https://yuvashree-r-portfolio.netlify.app/">portfolio</a> &nbsp;&middot;&nbsp;
+<a href="https://www.linkedin.com/in/yuvashree-r31">linkedin</a> &nbsp;&middot;&nbsp;
+<a href="https://leetcode.com/u/yuvashree31/">leetcode</a> &nbsp;&middot;&nbsp;
+<a href="mailto:yuvashree.ra05@gmail.com">email</a>
+</sub>
 
 </div>
 
+<br/>
+
 <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
 
-## WORLD 1-1 &nbsp;/&nbsp; ABOUT
+### about
 
-Final-year Integrated M.Tech student who likes building things that actually run, from Spring Boot backends to multi-agent AI workflows. I enjoy the space where clean engineering meets applied AI, and I am looking for software engineering and AI/ML roles.
+Final-year software engineering student who enjoys turning ideas into products that actually run, from Spring Boot backends to multi-agent AI workflows. I like the space where clean engineering meets applied AI, and I am looking for software engineering and AI/ML roles.
 
 <table>
   <tr>
-    <td width="25%" valign="top"><sub>SCHOOL</sub><br/><b>VIT Vellore</b><br/>Integrated M.Tech, SE<br/><sub>2022 - 2027</sub></td>
-    <td width="25%" valign="top"><sub>QUEST LOG</sub><br/><b>Deckoviz Space Labs</b><br/>Web Developer Intern<br/><sub>May - Aug 2026</sub></td>
-    <td width="25%" valign="top"><sub>BOSS DEFEATED</sub><br/><b>Patent Published</b><br/>Indian Patent Office<br/><sub>Mar 2026</sub></td>
-    <td width="25%" valign="top"><sub>BADGES</sub><br/><b>AWS</b> Cloud Practitioner<br/><b>Oracle</b> AI Foundations<br/><sub>2025</sub></td>
+    <td width="25%" valign="top"><sub>EDUCATION</sub><br/><b>VIT Vellore</b><br/>Integrated M.Tech, SE<br/><sub>2022 - 2027</sub></td>
+    <td width="25%" valign="top"><sub>EXPERIENCE</sub><br/><b>Deckoviz Space Labs</b><br/>Web Developer Intern<br/><sub>May - Aug 2026</sub></td>
+    <td width="25%" valign="top"><sub>PATENT</sub><br/><b>Indian Patent Office</b><br/>Sustainability Platform<br/><sub>Published Mar 2026</sub></td>
+    <td width="25%" valign="top"><sub>CERTIFIED</sub><br/><b>AWS</b> Cloud Practitioner<br/><b>Oracle</b> AI Foundations<br/><sub>2025</sub></td>
   </tr>
 </table>
 
+<br/>
+
 <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
 
-## WORLD 1-2 &nbsp;/&nbsp; POWER-UPS
+### skills
 
-<img src="https://skillicons.dev/icons?i=java,python,js,ts,spring,fastapi,react,nextjs,mysql,mongodb,aws,docker,git,figma&perline=14" alt="skills" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/skills.svg" width="100%" alt="Skills" />
 
 <br/>
 
-![LangGraph](https://img.shields.io/badge/LANGGRAPH-1B1B3A?style=flat-square&labelColor=E52521)
-![LangChain](https://img.shields.io/badge/LANGCHAIN-1B1B3A?style=flat-square&labelColor=049CD8)
-![RAG](https://img.shields.io/badge/RAG-1B1B3A?style=flat-square&labelColor=FBD000)
-![FAISS](https://img.shields.io/badge/FAISS-1B1B3A?style=flat-square&labelColor=43B047)
-![Gemini](https://img.shields.io/badge/GEMINI_API-1B1B3A?style=flat-square&labelColor=E52521)
-![Microservices](https://img.shields.io/badge/MICROSERVICES-1B1B3A?style=flat-square&labelColor=049CD8)
-
 <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
 
-## WORLD 1-3 &nbsp;/&nbsp; LEVELS
+### projects
 
 <table>
   <tr>
     <td width="33%" valign="top">
-      <sub>LEVEL 1</sub><br/><b>RepoMind AI</b><br/><br/>
-      Multi-agent repository reviewer that audits code quality, security and architecture, with health scores and Mermaid diagrams.<br/><br/>
+      <b>RepoMind AI</b><br/><sub>multi-agent repository reviewer</sub><br/><br/>
+      Audits code quality, security and architecture, with live progress, health scores and Mermaid diagrams.<br/><br/>
       <sub>Python / FastAPI / LangGraph / Next.js / Gemini</sub>
     </td>
     <td width="33%" valign="top">
-      <sub>LEVEL 2</sub><br/><b>Thynk AI</b><br/><br/>
-      AI learning platform on microservices with JWT security and AWS S3, improving user engagement by 40%.<br/><br/>
+      <b>Thynk AI</b><br/><sub>interactive learning platform</sub><br/><br/>
+      Microservices with JWT security and AWS S3, improving user engagement by 40%.<br/><br/>
       <sub>Spring Boot / Spring Security / AWS / Firebase</sub>
     </td>
     <td width="33%" valign="top">
-      <sub>LEVEL 3</sub><br/><b>Sustainability Platform</b><br/><br/>
-      Eco-rating platform for rental properties with an AI chatbot, which led to a published patent.<br/><br/>
+      <b>Sustainability Platform</b><br/><sub>rental property assessment</sub><br/><br/>
+      Eco-rating engine with tenant analytics and an AI chatbot, which led to a published patent.<br/><br/>
       <sub>Spring Boot / Hibernate / MySQL / Thymeleaf</sub>
     </td>
   </tr>
 </table>
 
+<br/>
+
 <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
 
-## WORLD 1-4 &nbsp;/&nbsp; COINS COLLECTED
+### problem solving
+
+<a href="https://leetcode.com/u/yuvashree31/">
+  <img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/leetcode.svg" width="100%" alt="LeetCode stats" />
+</a>
+
+<br/>
 
 <div align="center">
 
-<img src="https://leetcard.jacoblin.cool/yuvashree31?theme=dark&font=Fira%20Code&ext=heatmap" alt="LeetCode stats" width="95%" />
-
-<br/><br/>
-
-<img src="https://readme-typing-svg.demolab.com?font=Press+Start+2P&size=10&duration=2500&pause=1500&color=43B047&center=true&vCenter=true&width=600&height=30&lines=THANK+YOU+FOR+PLAYING;CONTINUE%3F+SAY+HELLO" alt="Thank you for playing" />
+<sub>open to software engineering and AI/ML opportunities &nbsp;&middot;&nbsp; <a href="mailto:yuvashree.ra05@gmail.com">say hello</a></sub>
 
 </div>
-
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/main/assets/divider.svg" width="100%" alt="" />
