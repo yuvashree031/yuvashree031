@@ -1,11 +1,10 @@
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/hero.svg" width="100%" alt="Yuvashree R - software engineer building agentic AI systems" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/hero.svg" width="100%" alt="Yuvashree R - Software Engineering student at VIT" />
 
 <div align="center">
 
-<a href="https://yuvashree-r-portfolio.netlify.app/">portfolio</a> &nbsp;/&nbsp;
-<a href="https://www.linkedin.com/in/yuvashree-r31">linkedin</a> &nbsp;/&nbsp;
-<a href="https://leetcode.com/u/yuvashree31/">leetcode</a> &nbsp;/&nbsp;
-<a href="mailto:yuvashree.ra05@gmail.com">email</a>
+<a href="https://yuvashree-r-portfolio.netlify.app/"><img src="https://img.shields.io/badge/PORTFOLIO-7C5CF0?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=10173A" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/yuvashree-r31/"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=10173A" alt="LinkedIn" /></a>
+<a href="https://leetcode.com/u/yuvashree31/"><img src="https://img.shields.io/badge/LEETCODE-F59E0B?style=for-the-badge&logo=leetcode&logoColor=white&labelColor=10173A" alt="LeetCode" /></a>
 
 </div>
 
@@ -13,12 +12,13 @@
 
 ### about
 
-Final-year software engineering student who likes turning ideas into products that actually run, from Spring Boot backends to multi-agent AI workflows. I enjoy the space where clean engineering meets applied AI, and I am looking for software engineering and AI/ML roles.
+I'm Yuvashree, a final-year Integrated M.Tech Software Engineering student at VIT, passionate about software development and Generative AI. I build full-stack and AI-driven applications with Java, Python, Spring Boot and REST APIs, and I'm interested in LLMs, RAG pipelines and multi-agent systems with LangGraph. I enjoy building scalable, intelligent solutions that solve real-world problems.
 
-- **Education:** Integrated M.Tech in Software Engineering, VIT Vellore (2022 - 2027)
-- **Experience:** Web Developer Intern at Deckoviz Space Labs (May - Aug 2026)
-- **Patent:** Sustainability Assessment Platform, published by the Indian Patent Office (Mar 2026)
-- **Certified:** AWS Cloud Practitioner, Oracle Cloud AI Foundations Associate
+<br/>
+
+### education and experience
+
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/journey.svg" width="100%" alt="Education, experience, patent and certifications" />
 
 <br/>
 
@@ -28,9 +28,24 @@ Final-year software engineering student who likes turning ideas into products th
 
 <br/>
 
-### projects
+### featured projects
 
-<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/projects.svg" width="100%" alt="Projects: RepoMind AI, Thynk AI, Sustainability Platform" />
+<img src="https://raw.githubusercontent.com/yuvashree031/yuvashree031/master/assets/projects.svg" width="100%" alt="Featured projects: RepoMind AI, Greenlease, Thynk AI" />
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://repo-mind-ai-multi-agent-repository.vercel.app/login"><img src="https://img.shields.io/badge/LIVE_DEMO-16A34A?style=for-the-badge&logo=vercel&logoColor=white&labelColor=10173A" alt="Live demo" /></a>
+      <a href="https://github.com/yuvashree031/RepoMind-AI-Multi-Agent-Repository-Reviewer"><img src="https://img.shields.io/badge/CODE-7C5CF0?style=for-the-badge&logo=github&logoColor=white&labelColor=10173A" alt="RepoMind AI code" /></a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/yuvashree031/GreenLease-Eco-Friendly-Homes"><img src="https://img.shields.io/badge/CODE-D97706?style=for-the-badge&logo=github&logoColor=white&labelColor=10173A" alt="Greenlease code" /></a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/yuvashree031/Thynk-AI---Interactive-Learning-Platform"><img src="https://img.shields.io/badge/CODE-0D9488?style=for-the-badge&logo=github&logoColor=white&labelColor=10173A" alt="Thynk AI code" /></a>
+    </td>
+  </tr>
+</table>
 
 <br/>
 
@@ -44,6 +59,6 @@ Final-year software engineering student who likes turning ideas into products th
 
 <div align="center">
 
-<sub>open to software engineering and AI/ML opportunities &nbsp;/&nbsp; <a href="mailto:yuvashree.ra05@gmail.com">say hello</a></sub>
+<sub>open to software engineering and AI/ML opportunities</sub>
 
 </div>
